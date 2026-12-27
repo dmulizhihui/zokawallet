@@ -6,6 +6,8 @@ describe("payment text", () => {
     expect(parsePaymentText("  zoka:zqtest2abc  ")).toEqual({ address: "zqtest2abc" });
     expect(parsePaymentText("zoka:zqtest2abc?amount=12.5")).toEqual({ address: "zqtest2abc", amount: "12.5" });
     expect(parsePaymentText("ZOKA:zqtest2abc?memo=x&amount=3")).toEqual({ address: "zqtest2abc", amount: "3" });
+    expect(parsePaymentText("zoka:zqtest2abc?amount=%")).toEqual({ address: "zqtest2abc" });
+    expect(parsePaymentText("zoka:zqtest2abc?amount=%E0%A4%A")).toEqual({ address: "zqtest2abc" });
     expect(parsePaymentText("zoka://zqtest2abc")).toEqual({ address: "zqtest2abc" });
     // A full address pasted with line breaks is one address.
     expect(parsePaymentText("zqtest2ab\ncd ef")).toEqual({ address: "zqtest2abcdef" });
