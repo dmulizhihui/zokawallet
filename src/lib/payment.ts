@@ -18,7 +18,12 @@ export function parsePaymentText(text: string): PaymentText {
     .split("&")
     .map((part) => part.split("=", 2))
     .find(([key]) => key === "amount")?.[1];
-  return amount ? { address, amount: decodeURIComponent(amount) } : { address };
+  if (!amount) return { address };
+  try {
+    return { address, amount: decodeURIComponent(amount) };
+  } catch {
+    return { address };
+  }
 }
 
 /** A `zoka:` link to pay `address`, as the QR of a request carries it. */
